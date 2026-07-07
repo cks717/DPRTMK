@@ -1,0 +1,800 @@
+:root {
+  --ink: #10213b;
+  --ink-soft: #41506d;
+  --paper: #f7f2e7;
+  --panel: #fffaf0;
+  --gold: #c99a3d;
+  --red: #a71928;
+  --green: #2f634d;
+  --blue: #14476b;
+  --sky: #88c7df;
+  --line: rgba(16, 33, 59, 0.16);
+  --shadow: 0 18px 44px rgba(16, 33, 59, 0.16);
+  --radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 12px clamp(18px, 4vw, 48px);
+  color: #fff;
+  background: rgba(13, 32, 58, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand strong {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+
+.brand small {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.76rem;
+}
+
+.crest {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #14223c;
+  background: linear-gradient(145deg, #f2d985, #ba822b);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  font-weight: 900;
+  box-shadow: inset 0 0 0 3px rgba(16, 33, 59, 0.16);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  font-size: 0.92rem;
+}
+
+.nav a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+}
+
+.nav a:hover,
+.nav a:focus-visible {
+  color: #fff;
+}
+
+.nav-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 6px;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2px;
+  margin: 5px 0;
+  background: #fff;
+}
+
+.hero {
+  position: relative;
+  display: grid;
+  min-height: calc(100vh - 72px);
+  padding: clamp(72px, 9vw, 132px) clamp(20px, 6vw, 84px);
+  overflow: hidden;
+  color: #fff;
+}
+
+.hero-media,
+.hero-shade {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-shade {
+  background:
+    linear-gradient(90deg, rgba(8, 20, 39, 0.92), rgba(8, 20, 39, 0.58) 48%, rgba(8, 20, 39, 0.22)),
+    linear-gradient(0deg, rgba(8, 20, 39, 0.42), transparent 44%);
+}
+
+.hero-content {
+  position: relative;
+  align-self: end;
+  max-width: 850px;
+}
+
+.kicker {
+  margin: 0 0 10px;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.hero p:not(.kicker) {
+  max-width: 760px;
+  margin: 24px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 18px;
+  border-radius: 6px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.button.primary {
+  color: #122039;
+  background: var(--gold);
+}
+
+.button.secondary {
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.section {
+  padding: clamp(64px, 8vw, 112px) clamp(18px, 5vw, 72px);
+}
+
+.section-header {
+  max-width: 850px;
+  margin: 0 auto 32px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4.6vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.section-header p:not(.kicker) {
+  margin: 16px 0 0;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.state-band {
+  background: #fff8ea;
+}
+
+.profile-grid {
+  display: grid;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: 0.9fr 0.8fr 1.3fr;
+  gap: 18px;
+}
+
+.profile-panel,
+.code-grid article,
+.institution-columns article,
+.document-panel {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(16, 33, 59, 0.06);
+}
+
+.profile-panel {
+  padding: 24px;
+}
+
+h3 {
+  margin: 0 0 12px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+}
+
+.profile-panel p,
+.profile-panel ul,
+.code-grid p,
+.document-panel p,
+.document-panel ul,
+.institution-columns ul,
+.district-list p,
+.law-doc p,
+.order-card p {
+  color: var(--ink-soft);
+}
+
+dl {
+  margin: 22px 0 0;
+}
+
+dl div {
+  display: grid;
+  grid-template-columns: 108px 1fr;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+dt {
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.symbol-list,
+.institution-columns ul,
+.document-panel ul {
+  padding-left: 18px;
+}
+
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.timeline time {
+  color: var(--red);
+  font-weight: 900;
+}
+
+.constitution {
+  background: #eef5f7;
+}
+
+.law-layout {
+  display: grid;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: 230px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.law-index {
+  position: sticky;
+  top: 96px;
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(16, 33, 59, 0.06);
+}
+
+.law-index a {
+  padding: 9px 10px;
+  color: var(--ink-soft);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.law-index a:hover {
+  color: var(--ink);
+  background: rgba(136, 199, 223, 0.24);
+}
+
+.law-doc {
+  display: grid;
+  gap: 12px;
+}
+
+.law-doc article {
+  padding: clamp(20px, 3vw, 32px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.law-doc p:last-child,
+.code-grid p:last-child,
+.document-panel p:last-child,
+.order-card p:last-child {
+  margin-bottom: 0;
+}
+
+.codes-band {
+  background: #163b35;
+  color: #fff;
+}
+
+.codes-band .section-header p:not(.kicker),
+.codes-band .code-grid p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.code-grid {
+  display: grid;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.code-grid article {
+  padding: 22px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.orders {
+  background: #fff8ea;
+}
+
+.orders-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1240px;
+  margin: 0 auto 18px;
+  gap: 8px;
+}
+
+.filter {
+  min-height: 38px;
+  padding: 8px 14px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.filter.active {
+  color: #fff;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.order-list {
+  display: grid;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.order-card {
+  min-height: 196px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 20px rgba(16, 33, 59, 0.05);
+}
+
+.order-card[hidden] {
+  display: none;
+}
+
+.order-card span {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--red);
+  font-size: 0.82rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.order-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.16;
+}
+
+.capital {
+  background: #eff7f5;
+}
+
+.capital-layout {
+  display: grid;
+  max-width: 1360px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 0.8fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.map-frame {
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.map-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.district-list {
+  display: grid;
+  gap: 12px;
+}
+
+.district-list article {
+  padding: 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 8px solid var(--district);
+  border-radius: var(--radius);
+}
+
+.citizenship {
+  background: #f6efe1;
+}
+
+.document-layout {
+  display: grid;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.passport-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.95fr) minmax(280px, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.passport-gallery {
+  display: grid;
+  grid-template-columns: 0.75fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+
+.passport-cover,
+.passport-id {
+  margin: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.passport-cover img,
+.passport-id img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.passport-cover {
+  min-height: 360px;
+}
+
+.passport-id {
+  min-height: 360px;
+}
+
+.document-panel {
+  display: flex;
+  min-height: 260px;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(22px, 4vw, 42px);
+}
+
+.green-card {
+  gap: 22px;
+  background: #edf6ed;
+}
+
+.green-card-visual {
+  position: relative;
+  overflow: hidden;
+  min-height: 212px;
+  padding: 22px;
+  color: #f8fff8;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 36%),
+    linear-gradient(135deg, #245f4b, #82a96b);
+  border: 1px solid rgba(16, 33, 59, 0.16);
+  border-radius: 8px;
+  box-shadow: 0 16px 34px rgba(16, 33, 59, 0.16);
+}
+
+.green-card-visual::after {
+  position: absolute;
+  right: 18px;
+  bottom: -58px;
+  width: 170px;
+  height: 170px;
+  content: "";
+  border: 22px solid rgba(255, 255, 255, 0.16);
+  border-radius: 50%;
+}
+
+.green-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.green-card-top strong {
+  color: #f4d377;
+}
+
+.green-card-mark {
+  margin: 24px 0;
+  color: #f4d377;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.green-card-visual dl {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.green-card-visual dl div {
+  grid-template-columns: 72px 1fr;
+  padding: 5px 0;
+  border-top-color: rgba(255, 255, 255, 0.18);
+}
+
+.green-card-visual dt {
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.green-card-visual dd {
+  color: #fff;
+  font-size: 0.92rem;
+}
+
+.institutions {
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(15, 31, 56, 0.94), rgba(15, 31, 56, 0.72)),
+    url("assets/cymc-map.png") center/cover;
+}
+
+.institutions .section-header p:not(.kicker) {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.institution-columns {
+  display: grid;
+  max-width: 1240px;
+  margin: 0 auto;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.institution-columns article {
+  padding: 24px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.institution-columns ul {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 26px clamp(18px, 5vw, 72px);
+  color: rgba(255, 255, 255, 0.78);
+  background: #0d203a;
+}
+
+.footer p {
+  margin: 4px 0 0;
+}
+
+.footer a {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+@media (max-width: 1060px) {
+  .profile-grid,
+  .code-grid,
+  .order-list,
+  .institution-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capital-layout,
+  .document-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .passport-panel {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav {
+    position: absolute;
+    top: 72px;
+    right: 14px;
+    left: 14px;
+    display: none;
+    padding: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    background: #0d203a;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+  }
+
+  body.nav-open .nav {
+    display: flex;
+  }
+
+  .hero {
+    min-height: 760px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.7rem, 14vw, 4.8rem);
+  }
+
+  .profile-grid,
+  .code-grid,
+  .order-list,
+  .institution-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .law-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .law-index {
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .timeline li,
+  dl div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .passport-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  .section {
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .law-index {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions,
+  .button {
+    width: 100%;
+  }
+}
